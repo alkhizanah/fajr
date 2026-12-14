@@ -24,6 +24,7 @@ int main(int argc, char **argv) {
 
     bool only_build = false;
     bool only_ccls = false;
+    bool only_clangd = false;
     bool iso = true;
     bool bios = true;
 
@@ -43,6 +44,8 @@ int main(int argc, char **argv) {
                 only_build = true;
             } else if (strcmp(key, "ccls") == 0) {
                 only_ccls = true;
+            } else if (strcmp(key, "clangd") == 0) {
+                only_clangd = true;
             } else {
                 fprintf(stderr, "unknown key after 'only': %s\n", key);
 
@@ -138,7 +141,7 @@ int main(int argc, char **argv) {
 
     nob_cc_flags(&cmd);
 
-    if (!only_ccls) {
+    if (!only_ccls && !only_clangd) {
         nob_cc_inputs(&cmd, "kernel/src/main.c", "kernel/src/terminal.c",
                       "kernel/src/screen.c", "kernel/src/psf2.c");
         nob_cc_output(&cmd, "kernel/kernel");
@@ -158,7 +161,7 @@ int main(int argc, char **argv) {
 
         nob_cmd_append(&cmd, "-Tkernel/src/arch/x86_64/linker.ld");
 
-        if (!only_ccls) {
+        if (!only_ccls && !only_clangd) {
             nob_cc_inputs(&cmd, "kernel/src/arch/x86_64/interrupts.c",
                           "kernel/src/arch/x86_64/gdt.c",
                           "kernel/src/arch/x86_64/idt.c",
@@ -177,6 +180,17 @@ int main(int argc, char **argv) {
         }
 
         nob_write_entire_file(".ccls", sb.items, sb.count * sizeof(char));
+
+        return 0;
+    } else if (only_clangd) {
+        Nob_String_Builder sb = {0};
+
+        for (size_t i = 1; i < cmd.count; i++) {
+            nob_sb_append_cstr(&sb, cmd.items[i]);
+            nob_sb_append_cstr(&sb, "\n");
+        }
+
+        nob_write_entire_file("compile_flags.txt", sb.items, sb.count * sizeof(char));
 
         return 0;
     }

@@ -1,0 +1,12 @@
+If:
+  PathMatch: nob\.c$
+
+CompileFlags:
+  Remove:
+    - -ffreestanding
+    - -target
+    - x86_64-unknown-none-elf
+    - -mno-*
+    - -mcmodel=kernel
+    - -mabi=sysv
+    - -fPIE
