@@ -2,6 +2,7 @@
 /limine-protocol
 /ovmf
 /nob
+/nob.exe
 /nob.old
 /kernel/kernel
 /iso_root
