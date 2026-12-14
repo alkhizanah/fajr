@@ -93,8 +93,8 @@ int main(int argc, char **argv) {
 
     if (!nob_file_exists("limine")) {
         nob_cmd_append(&cmd, "git", "clone");
-        nob_cmd_append(&cmd, "https://codeberg.org/Limine/Limine.git",
-                       "--branch=v10.x-binary", "--depth=1", "limine");
+        nob_cmd_append(&cmd, "https://github.com/limine-bootloader/limine.git",
+                       "--branch=v11.x-binary", "--depth=1", "limine");
         nob_cmd_run(&cmd);
 
         nob_cmd_append(&cmd, "make", "-C", "limine");
@@ -103,7 +103,7 @@ int main(int argc, char **argv) {
 
     if (!nob_file_exists("limine-protocol")) {
         nob_cmd_append(&cmd, "git", "clone");
-        nob_cmd_append(&cmd, "https://codeberg.org/Limine/limine-protocol.git",
+        nob_cmd_append(&cmd, "https://github.com/limine-bootloader/limine-protocol.git",
                        "--depth=1");
         nob_cmd_run(&cmd);
     }
