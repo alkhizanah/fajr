@@ -162,10 +162,7 @@ int main(int argc, char **argv) {
         nob_cmd_append(&cmd, "-Tkernel/src/arch/x86_64/linker.ld");
 
         if (!only_ccls && !only_clangd) {
-            nob_cc_inputs(&cmd, "kernel/src/arch/x86_64/interrupts.c",
-                          "kernel/src/arch/x86_64/gdt.c",
-                          "kernel/src/arch/x86_64/idt.c",
-                          "kernel/src/arch/x86_64/arch.c");
+            nob_cc_inputs(&cmd,  "kernel/src/arch/x86_64/*.c");
         }
 
         break;
