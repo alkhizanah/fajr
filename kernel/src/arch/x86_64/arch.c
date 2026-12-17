@@ -6,7 +6,7 @@
 #include "paging.h"
 
 void arch_init_bsp(uint64_t offset) {
-    hddm_offset = offset;
+    hhdm_offset = offset;
 
     gdt_init();
     idt_init();

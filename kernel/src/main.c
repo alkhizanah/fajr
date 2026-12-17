@@ -20,7 +20,7 @@ static volatile struct limine_framebuffer_request framebuffer_request = {
     .id = LIMINE_FRAMEBUFFER_REQUEST_ID, .revision = 0};
 
 [[gnu::used]] [[gnu::section(".limine_requests")]]
-static volatile struct limine_hhdm_request hddm_request = {
+static volatile struct limine_hhdm_request hhdm_request = {
     .id = LIMINE_HHDM_REQUEST_ID, .revision = 0};
 
 [[gnu::used]] [[gnu::section(".limine_requests_end")]]
@@ -44,7 +44,7 @@ void _start(void) {
 
     terminal_set_foreground((Color){255, 255, 255, 0});
 
-    arch_init_bsp(hddm_request.response->offset);
+    arch_init_bsp(hhdm_request.response->offset);
 
     for (;;) {
         wait_for_interrupts();

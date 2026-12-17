@@ -52,7 +52,7 @@ _Static_assert(sizeof(PageTable) == 4096, "PageTable must be 4 KiB");
 #define PAGE_OFF(v)  ((uint64_t)(v) & 0xFFF)
 
 // Set in arch_init_bsp
-static uint64_t hddm_offset;
+static uint64_t hhdm_offset;
 
 static inline PageTableEntry pte_make(uint64_t phys, uint64_t flags) {
     return (PageTableEntry){ .raw = (phys & PTE_ADDR_MASK) | flags };
